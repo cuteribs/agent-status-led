@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "cuteribs",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -9.6, "left": -52.76, "attrs": {} },
+    {
+      "type": "wokwi-led-strip",
+      "id": "strip1",
+      "top": -93.9,
+      "left": -96,
+      "attrs": { "pixels": "5" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:5", "strip1:DIN", "green", [ "v0" ] ],
+    [ "esp:5V", "strip1:5V", "red", [ "v0" ] ],
+    [ "esp:GND", "strip1:GND", "black", [ "v0" ] ]
+  ],
+  "serialMonitor": {
+    "collapse": true,
+    "display": "terminal",
+    "newline": "lf",
+    "convertEol": false
+  },
+  "dependencies": {}
+}
